@@ -1,6 +1,6 @@
 # 입찰 경합에 Redis 원자적 가격 필터 적용하기
 
-> 선행 문서: [상향 경매 입찰 동시성 부하테스트](./bid-load-test.md)
+> 선행 문서: [상향 경매 입찰 동시성 부하테스트](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%EB%85%B8%EC%8A%B9%EC%96%B5%5D-%EC%9E%85%EC%B0%B0-%EC%B2%98%EB%A6%AC%EB%9F%89%EC%9D%80-%EC%99%9C-240-RPS%EC%97%90%EC%84%9C-%EB%A9%88%EC%B6%94%EB%8A%94%EA%B0%80)
 
 부하테스트에서 처리량이 약 240 RPS에서 포화하고, 원인이 **커밋까지 유지되는 행 락의 보유 시간**임을 확인했다. 쿼리·인덱스 튜닝과 커넥션 풀 조정으로는 내려갈 수 없다는 것도 확인했다.
 
