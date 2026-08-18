@@ -2,12 +2,14 @@
   <h1 align="center">🏆 BidWin (비드윈)</h1>
   <p align="center">
     <img alt="Frame 1" src="https://github.com/user-attachments/assets/59888442-7f60-472e-b539-0f4c9f1d9265" />
-    <br>
+    <br><br>
     <strong>급하게 처분해야 할 물건을 위한 하향경매 플랫폼</strong>
+    <br><br>
+    <a href="https://www.bidwin.site/">
+      <img src="https://img.shields.io/badge/🔗_서비스_바로가기-bidwin.site-FF6B35?style=for-the-badge&logoColor=white" alt="BidWin 바로가기" />
+    </a>
   </p>
 </p>
-
-<hr>
 
 ##  프로젝트 소개
 **Bidwin**은 판매자와 구매자가 적정 거래 가격을 더 빠르게 찾을 수 있도록 돕는 경매 기반 중고 거래 서비스입니다.
