@@ -12,7 +12,6 @@
 > 본 문서는 찬욱님과 업무를 분할하여 작업하였습니다. 다음 작업의 문서는 [이곳](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%EA%B0%80%EA%B2%A9-%EC%98%A4%EB%A6%84%EC%B0%A8%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94)을 확인해주세요.
 
 > [!NOTE]
-> 🎯 핵심 결론
 > - Top-K 알고리즘 기반 순수 로직 개선으로 부하 테스트 p99 Latency **28.2% 감소** (Count 쿼리 영향 제외 시 **55.1% 감소**)
 > - 팀 내에서 구현 방법의 부재로 제거를 논의하던 **하향 경매 가격순 정렬 도입 및 최적화 기반 마련**
 
