@@ -5,7 +5,7 @@
 앞선 두 문서의 결론은 이렇다.
 
 - 처리량이 약 **240 RPS에서 포화**하고, 원인은 커밋까지 유지되는 **행 락의 보유 시간**이다
-- Source Of Truth를 DB로 두고, Redis를 단순 입찰가를 걸러주는 필터로서 사용했을 때는 P95, P99가 개선되지 않았다.
+- Source Of Truth(SoT)를 DB로 두고, Redis를 단순 입찰가를 걸러주는 필터로서 사용했을 때는 P95, P99가 개선되지 않았다.
 
 남은 방향은 **판정을 Redis로 이관하고 DB 반영을 비동기로 돌리는 것**(SoT)이다. 그런데 이 변경은 응답 계약·정산 정합성·유실 창까지 건드리므로 비용이 크다.
 
@@ -27,6 +27,22 @@ if (skipDbWrite && bidType == BidType.OPEN) {
 **여기에는 SoT의 핵심 구성요소가 전부 빠져 있다.** 비동기 반영(Stream·컨슈머), 멱등성, 마감 정합성 처리, 유실 대비가 없다. 따라서 이 수치는 **판정 이관이 도달할 수 있는 낙관적 상한**이며, 실제 구현은 이보다 낮다.
 
 측정 조건은 선행 문서와 동일하다 — 풀 5, 우상향 가격, 입찰 요청만 분리 집계, 동시 사용자 2~32, 각 20초·3회.
+
+## 테스트 흐름도
+
+```mermaid
+sequenceDiagram
+    participant U as 사용자
+    participant R as Redis
+    participant D as MySQL
+
+    Note over R: 현재가 20,000
+    U->>R: 1. 입찰 30,000 · Lua로 비교와 갱신
+    R-->>U: 2. 이김 · 201 즉시 응답
+    Note over D: DB 쓰기를 건너뜀 — 측정
+```
+
+(이 흐름도는 실제 SoT를 Redis로 옮겼을 때, Redis에서 입찰 판정을 바로 한다고 가정하였기에 MySQL 쓰기 작업을 제외하였다.)
 
 ## 결과
 
@@ -59,6 +75,7 @@ if (skipDbWrite && bidType == BidType.OPEN) {
 
 즉 **판정 이관은 병목을 없애는 것이 아니라 옮기는 것**이며, 옮긴 뒤의 상한은 현재보다 한 자릿수 위에 있다.
 
+
 ## 실제 입찰 판정을 Redis로 이관하게 된다면?
 
 이 측정에서 생략한 것들이 실제 구현에서는 다시 들어온다.
@@ -72,6 +89,28 @@ if (skipDbWrite && bidType == BidType.OPEN) {
 | Redis 내구성(AOF) | `everysec` 기준 커밋 지연은 없으나 **최대 1초 유실 창**을 감수 |
 
 **응답 지연에 직접 더해지는 것은 거의 없다.** 대신 부담이 컨슈머 쪽과 정합성 설계로 옮겨간다. 따라서 위 수치는 상한으로서 유효하지만, **컨슈머가 유입을 따라가는지가 새로운 관리 지표**가 된다.
+
+## 실제 입찰 판정을 Redis로 이관했을 때의 흐름도
+
+```mermaid
+sequenceDiagram
+    participant U as 사용자
+    participant R as Redis
+    participant C as 컨슈머
+    participant D as MySQL
+
+    Note over R: 현재가 · 상태 · 마감시각 (Hash)
+    U->>R: 1. 입찰 30,000
+    Note over R: 검증 · 판정 · 이벤트 기록을<br/>하나의 Lua에서 원자적으로
+    R-->>U: 2. 201 즉시 응답
+    Note over U: 요청 경로 끝 — 행 락이 없다
+
+    R->>C: 3. Stream 소비
+    C->>D: 4. 멱등 반영
+    D-->>C: 5. 완료
+    C->>R: 6. 처리 지점(워터마크) 기록
+```
+
 
 ## 그래서 필요한 것
 
