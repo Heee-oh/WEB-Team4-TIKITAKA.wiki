@@ -8,7 +8,8 @@
 
 > 본 문서는 문제 해결, 구현, 테스트 과정 도중 기록한 내용을 바탕으로 AI를 활용하여 초고를 작성 한 뒤 직접 검수, 첨삭을 한 문서입니다.
 마지막 첨삭일 : 8월 18일
-> 
+
+> 본 문서는 찬욱님과 업무를 분할하여 작업하였습니다. 다음 작업의 문서는 [이곳](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%EA%B0%80%EA%B2%A9-%EC%98%A4%EB%A6%84%EC%B0%A8%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94)을 확인해주세요.
 
 ## 1. 문제 상황
 
