@@ -1,6 +1,6 @@
 항목 | 내용
 -- | --
-작업일 | 2026-08-17
+작업일 | 2026-08-10
 상태 | 확정 · 배포 완료
 관련 | Issue #176, PR #178 · merge SHA 57bc397
 측정 | bidwin-load-test/k6/auction-search.js
