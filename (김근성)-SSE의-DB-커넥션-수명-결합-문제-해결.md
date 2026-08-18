@@ -87,7 +87,7 @@ request timed out after 30002ms
 | Grafana | Prometheus와 Loki datasource를 provisioning하고 메트릭·로그를 동일 시간축에 배치 | 수치 변화와 코드 이벤트 사이에 시간적 인과가 있는가? |
 | Hikari leak detection | 관측용 profile에서 `10,000ms` 임계값 설정 | 10초 이상 반환되지 않는 커넥션을 최초 획득한 스택은 어디인가? |
 
-<img width="2294" height="1560" alt="image" src="https://github.com/user-attachments/assets/fc602566-7ccb-4342-8259-2115e45dabd5" />
+<img alt="image" src="https://github.com/user-attachments/assets/fc602566-7ccb-4342-8259-2115e45dabd5" />
 
 *증거 3 — 장애 분석을 위해 구성한 Grafana 관측 화면. SSE·Hikari·Tomcat·JVM 지표와 로그를 한 시간축에서 비교했다.*
 
