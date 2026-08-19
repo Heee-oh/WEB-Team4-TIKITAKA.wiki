@@ -1,21 +1,8 @@
-
-작업일 | 2026-08-16–17
--- | --
-상태 | 구현 · PR 병합 · 1·2서버 반복 측정 · 정합성 검증 완료
-관련 | Issue #210 · PR #219 · f5203f0 · f20cd6f · fbd4556 · 88f2aa1 · a935de2
-측정 | closing-worst-v1 · MySQL Performance Schema digest · EXPLAIN ANALYZE · Prometheus · cAdvisor · 정합성 검증 SQL
-대상 | 상향 경매 마감 스케줄러 · 10,000건 동시 마감 · 공개입찰 1,000,000건 + 밀봉입찰 1,000,000건
-환경 | MySQL 8.4.10 · InnoDB buffer pool 256MB · 애플리케이션 1서버/2서버 · SSE 전송 구간 제외
-원본 | 경매 마감 성능 실험 로그
-
-> 본 문서는 문제 해결, 구현, 테스트 과정 도중 기록한 내용을 바탕으로 AI를 활용하여 초고를 작성 한 뒤 직접 검수, 첨삭을 한 문서입니다. 마지막 첨삭일 : 8월 18일
-
-> [!NOTE]
+> **⭐️ 결과 요약**
 > - 전편에서 후보 선점 SQL의 누적 검사 행을 50,015,000행 → 10,000행(-99.98%)까지 줄였지만, 1서버 전체 drain은 **26.0953초**였다. 병목이 SQL 탐색에서 **경매별 winner 조회·쓰기·COMMIT 반복**으로 이동한 상태였다.
 > - 이번에는 경매마다 정산하던 구조를 **500건 단위 set-based 정산**으로 바꿔 10,000건 동시 마감의 1서버 DB drain median을 **21.1496초 → 1.0500초(-95.04%, 20.14배)** 로 줄였다.
-> - Native `INSERT SELECT` 적용 후 일부 회차가 느려졌지만, Performance Schema로 분해하자 bulk INSERT는 전체의 **15%**, `completeAll` UPDATE는 **59%**였다. A/B 실험으로 남은 비용의 주요 원인이 **보조 인덱스 유지비**임을 확인했다.
+> - Native `INSERT SELECT` 적용 후 일부 회차가 느려졌지만, Performance Schema로 분해하자 bulk INSERT는 전체의 **15%**, `completeAll` UPDATE는 **59%** 였다. A/B 실험으로 남은 비용의 주요 원인이 **보조 인덱스 유지비**임을 확인했다.
 > - 거래 적재는 처음부터 native `INSERT SELECT`로 작성해 `Member` JOIN 없이 `buyer_id`만 기록했고, batch는 500으로 조정했다. 1·2서버 각 5회, 총 10회에서 상태·가격·낙찰자·거래 중복 오류는 모두 **0건**이었다.
----
 
 # 1. 문제 상황
 
@@ -82,8 +69,6 @@ FOR UPDATE SKIP LOCKED;
 
 후보 선점의 검사 행을 99.98% 줄였는데도 전체 drain은 수십 초에 머물렀다. 따라서 다음 개선 단위는 더 빠른 `LIMIT 1`이나 추가 인덱스가 아니라 **여러 경매를 한 번의 트랜잭션과 set-based DML로 정산해 반복 횟수 자체를 줄이는 것**이어야 했다.
 
----
-
 # 2. 재현 환경과 측정 기준
 
 ## 2.1 측정 방식
@@ -117,8 +102,6 @@ FOR UPDATE SKIP LOCKED;
 | 밀봉입찰 | 1,000,000건 | 경매당 100건, 밀봉 winner SQL 반복 |
 | 밀봉 동률 | 가격·제출시각 동일 | `price DESC → submitted_at ASC → id ASC`의 마지막 tie-break까지 실행 |
 | marker | `closing-worst-v1` | 데이터 준비·복원·정합성 검증 범위 고정 |
-
----
 
 # 3. LATERAL winner 일괄 조회
 
@@ -180,8 +163,6 @@ LATERAL
 
 winner를 마감 시점에 입찰 테이블에서 다시 계산하는 한, SQL 모양만 바꿔서는 원하는 set-based 경로를 만들기 어려웠다.
 
----
-
 # 4. Winner 반정규화
 
 ## 4.1 읽기 비용의 쓰기 전환
@@ -222,24 +203,19 @@ END
 
 그 대신 마감 경로의 공개 winner 10,000회 + 밀봉 winner 10,000회 조회를 **0회**로 만들 수 있었다. 읽기가 집중되는 마감 burst에서 반복 조회를 없애기 위해, 이미 입찰 시 수행하던 원자 UPDATE에 작은 쓰기 비용을 추가하기로 하였다.
 
----
-
 # 5. Native set-based 정산 적용
 
 ## 5.1 경매별 가격 전달 제약
 
 이제 모든 문제가 해소되었기에 set-based를 적용한다. 
 
-만약 JdbcTemplate를 사용하는 경우, 다음처럼 경매별 값을 조립할 수 있다.
+이때 다음처럼 경매별 값을 조립하여 넘길 수 있다면 좋지만 UPDATE에 `List<Long>`을 `IN` 절로 넘길 수는 있어도, MySQL에는 table-valued parameter가 없어 임의 길이의 `(id, price)` pair를 조인 대상으로 넘길 수 없다. JPQL bulk UPDATE도 같은 제약을 받는다
 
 ```
 (auction_id=1, final_price=201000)
 (auction_id=2, final_price=187000)
 (auction_id=3, final_price=255000)
 ```
-
-하지만 한 문장으로 묶으면 사정이 달라진다. UPDATE에 `List<Long>`을 `IN` 절로 넘길 수는 있어도, MySQL에는 table-valued parameter가 없어 임의 길이의 `(id, price)` pair를 조인 대상으로 넘길 수 없다. JPQL bulk UPDATE도 같은 제약을 받는다.
-
 가능한 우회도 각각 문제가 있었다.
 
 - 경매마다 UPDATE → 다시 N회 왕복으로 돌아간다.
@@ -281,11 +257,10 @@ WHERE id IN (:auctionIds)
 
 거래가 존재하면 낙찰, 존재하지 않으면 유찰이라는 관계도 명확해졌다. 후속 정리에서는 이 관계를 이용해 낙찰·유찰 UPDATE도 한 문장으로 통합했다.
 
----
 
-# 7. GenerationType.IDENTITY 벌크 인서트 문제
+# 6. GenerationType.IDENTITY 벌크 인서트 문제
 
-## 7.1 saveAll()의 행별 INSERT
+## 6.1 saveAll()의 행별 INSERT
 
 이제 로직은 거래를 먼저 INSERT 한다. 하지만 `AuctionTrade.id`는 `GenerationType.IDENTITY`이다. 
 
@@ -293,7 +268,7 @@ IDENTITY는 INSERT 후 DB가 생성한 키를 즉시 받아야 하므로 Hiberna
 
 즉, UPDATE는 set-based로 만들었지만, 이번엔 거래 생성이 다시 행 단위로 INSERT 해야하는 병목이 됐다.
 
-## 7.2 Native INSERT SELECT
+## 6.2 Native INSERT SELECT
 
 어쩔 수 없는 부분인가 생각하던 도중, 거래 행을 만드는 데 필요한 값이 반정규화 덕분에 이미 `auction`에 다 있다는 점을 다시 봤다.
 
@@ -371,11 +346,10 @@ Insert into auction_trade
 → COMMIT
 ```
 
----
 
-# 8. 인덱스 유지비
+# 7. 인덱스 유지비
 
-## 8.1 completeAll의 보조 인덱스 유지비
+## 7.1 completeAll의 보조 인덱스 유지비
 
 `completeAll`은 다음 세 주요 컬럼을 바꾼다.
 
@@ -420,11 +394,10 @@ InnoDB에서 인덱스 키가 바뀌면 기존 secondary index entry를 delete-m
 
 즉 두 구현의 시간이 비슷하거나 캐시 상태에 따라 순서가 뒤바뀌는 것이 오히려 자연스러운 결과였다.
 
----
 
-# 9. 최종 구조
+# 8. 최종 구조
 
-## 9.1 낙찰·유찰 마감 통합
+## 8.1 낙찰·유찰 마감 통합
 
 거래가 있으면 낙찰, 없으면 유찰이므로 두 UPDATE를 따로 돌릴 이유가 없었다. 두 문장으로 두면 뒤 문장이 이미 마감된 행까지 `IN` 목록만큼 다시 훑는다. 그래서 후속 정리에서 이 관계를 그대로 이용해 `LEFT JOIN` 한 문장으로 합쳤다.
 
@@ -446,7 +419,7 @@ WHERE auction.id IN (:auctionIds)
 
 유찰분의 `current_price`는 `COALESCE`로 원래 값을 그대로 대입한다. 값이 같으면 MySQL이 변경으로 치지 않으므로, 9절에서 확인한 가격 인덱스 2개의 key 유지비가 유찰 경매에는 붙지 않는다.
 
-## 9.2 기존 거래 제외와 재시도
+## 8.2 기존 거래 제외와 재시도
 
 `LEFT JOIN auction_trade ... WHERE settled.auction_id IS NULL`은 단순 중복 방지 이상의 의미가 있다.
 
@@ -454,9 +427,7 @@ WHERE auction.id IN (:auctionIds)
 
 유니크 제약은 최종 방어선으로 유지하고, 쿼리 자체도 재실행 가능한 방향으로 만들었다.
 
----
-
-# 10. 전체 개선 결과
+# 9. 전체 개선 결과
 
 최종값은 각 topology 5회 median이다.
 
@@ -473,7 +444,7 @@ WHERE auction.id IN (:auctionIds)
 | 속도 배수 | **20.14배** | **19.89배** |
 | 정합성 오류 | 0건 | 0건 |
 
-## 10.1 1·2서버 성능 비교
+## 9.1 1·2서버 성능 비교
 
 batch 100에서는 두 서버가 `SKIP LOCKED`로 일을 나눠 1.3413초까지 줄었다. 그러나 batch 500 median에서는 2서버가 1.0923초로 1서버 1.0500초보다 **4.03% 느렸다.**
 
@@ -481,9 +452,8 @@ batch 100에서는 두 서버가 `SKIP LOCKED`로 일을 나눠 1.3413초까지 
 
 이는 “2서버 확장 실패”가 아니라 **병목이 애플리케이션 작업 분배에서 단일 MySQL 쓰기 경로로 이동했다는 관측**이다.
 
----
 
-# 11. 트레이드오프와 추가 검증
+# 10. 트레이드오프와 추가 검증
 
 | 선택 | 얻은 것 | 지불한 비용 / 남은 검증 |
 | --- | --- | --- |
@@ -492,3 +462,5 @@ batch 100에서는 두 서버가 `SKIP LOCKED`로 일을 나눠 1.3413초까지 
 | Native bulk DML | IDENTITY 엔티티 반복 INSERT 제거 | 영속성 컨텍스트 우회와 SQL 종속성 |
 | `SKIP LOCKED` | 2서버가 기다리지 않고 작업 분배 | 순서가 엄격하지 않으며 짧은 batch 종료 조건 주의 |
 | 다수 조회 인덱스 | 목록·snapshot 읽기 가속 | 마감 UPDATE의 보조 인덱스 write amplification |
+
+> 본 문서는 문제 해결, 구현, 테스트 과정 도중 기록한 내용을 바탕으로 AI를 활용하여 초고를 작성 한 뒤 직접 검수, 첨삭을 한 문서입니다. 마지막 첨삭일 : 8월 18일
