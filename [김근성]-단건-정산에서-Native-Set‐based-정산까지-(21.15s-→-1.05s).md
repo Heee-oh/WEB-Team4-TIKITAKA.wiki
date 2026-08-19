@@ -364,14 +364,8 @@ completed_at
 | 변경 컬럼 | 영향받는 보조 인덱스 | 개수 |
 | --- | --- | --- |
 | `status` | `idx_auction_status_ended_at` | 1 |
-| `current_price` | `idx_auction_current_price_asc_id_desc`
-`idx_auction_current_price_desc_id_desc` | 2 |
-| `completed_at` | `idx_auction_count`
-`idx_auction_count2`
-`idx_auction_recommended`
-`idx_auction_snapshot_deadline`
-`idx_auction_snapshot_latest`
-`idx_auction_snapshot_price` | 6 |
+| `current_price` | `idx_auction_current_price_asc_id_desc`/ `idx_auction_current_price_desc_id_desc` | 2 |
+| `completed_at` | `idx_auction_count`/`idx_auction_count2`/`idx_auction_recommended`/`idx_auction_snapshot_deadline`/`idx_auction_snapshot_latest`/`idx_auction_snapshot_price` | 6 |
 | 합계 | 변경 컬럼을 포함하는 보조 인덱스 | **9** |
 
 InnoDB에서 인덱스 키가 바뀌면 기존 secondary index entry를 delete-mark하고 새 entry를 삽입해야 한다. 따라서 경매 1건 마감은 clustered row 갱신 외에도, 논리적으로 최대 **9개 보조 인덱스 × delete/insert = 18개 index entry 변경**을 동반한다.
