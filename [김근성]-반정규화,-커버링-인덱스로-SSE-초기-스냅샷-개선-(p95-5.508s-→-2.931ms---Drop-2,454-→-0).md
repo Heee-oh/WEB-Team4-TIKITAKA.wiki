@@ -378,7 +378,7 @@ history index에서 최신 Bid 10행
 
 기존에 추가한 인덱스는 `(auction_id, 시간 DESC, id DESC)`만 포함했다. history 응답에는 `bidder_id`, `price` 등 추가 컬럼이 필요하므로 MySQL은 secondary index에서 최신 10개의 PK를 찾은 뒤 clustered index의 실제 row를 다시 읽어야 했다.
 
-```
+```mermaid
 flowchart LR
     A["V9 secondary index<br>최신 ID 10개"] --> B["clustered PK lookup 10회"]
     B --> C["bidder_id·price 로드"]
