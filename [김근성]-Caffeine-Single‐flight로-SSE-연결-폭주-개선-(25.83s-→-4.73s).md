@@ -4,8 +4,6 @@
 > - k6에서 snapshot 서비스 경로를 수천 RPS까지 개선했지만, 실제 EventSource를 한 번에 연결하자 4,000명 최초 snapshot p95가 **25.831초**까지 증가했다.
 > - Caffeine `AsyncLoadingCache`로 동일 DB 조회를 single-flight로 합치고, 50개 초기 상태를 하나의 집계 이벤트로 보내 **25.831초 → 4.727초(-81.7%)**로 줄였다.
 > - 초기 SSE frame은 **200,000개 → 4,000개(50분의 1)**로 감소했고, 500–4,000 연결에서 HTTP 연결 오류와 Hikari pending은 0이었다.
-> - 캐시는 **500ms 접속 폭주의 로컬 중복 조회 제거**가 목적이어서 Caffeine을, Pub/Sub은 **인스턴스 간 실시간 fan-out**이 목적이어서 Redis를 선택했다. 두 기술은 대체재가 아니라 서로 다른 책임을 맡는다.
-> - 2 서버에서는 2,000 연결까지 queue 유실 없이 검증했다. 3,000 연결에서는 Redis 전파가 아니라 로컬 SSE writer의 `queue_full`이 다음 병목으로 드러났다.
 
 # 1. 문제 상황
 
