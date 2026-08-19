@@ -1,17 +1,4 @@
-항목 | 내용
--- | --
-작업일 | 2026-08-10
-상태 | 확정 · 배포 완료
-관련 | Issue #176, PR #178 · merge SHA 57bc397
-측정 | bidwin-load-test/k6/auction-search.js
-대상 | GET /api/v1/auctions?auctionType=DOWN&sort=priceLow&page=100&size=16
-
-> 본 문서는 문제 해결, 구현, 테스트 과정 도중 기록한 내용을 바탕으로 AI를 활용하여 초고를 작성 한 뒤 직접 검수, 첨삭을 한 문서입니다.
-마지막 첨삭일 : 8월 18일
-
-> 본 문서는 찬욱님과 업무를 분할하여 작업하였습니다. 다음 작업의 문서는 [이곳](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%EA%B0%80%EA%B2%A9-%EC%98%A4%EB%A6%84%EC%B0%A8%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94)을 확인해주세요.
-
-> [!NOTE]
+> **⭐️ 결과 요약**
 > - Top-K 알고리즘 기반 순수 로직 개선으로 부하 테스트 p99 Latency **28.2% 감소** (Count 쿼리 영향 제외 시 **55.1% 감소**)
 > - 팀 내에서 구현 방법의 부재로 제거를 논의하던 **하향 경매 가격순 정렬 도입 및 최적화 기반 마련**
 
@@ -185,6 +172,8 @@ LIMIT 16 OFFSET 1584;
 ---
 
 ## 5. 개선
+
+> 본 문서는 찬욱님과 업무를 분할하여 작업하였습니다. 다음 개선의 문서는 [이곳](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%EA%B0%80%EA%B2%A9-%EC%98%A4%EB%A6%84%EC%B0%A8%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94)을 확인해주세요.
 
 ### 5.1 조회 기준 시각 고정
 
