@@ -1,9 +1,9 @@
-
-
 > ⭐️ 핵심 결론
 > - k6에서 snapshot 서비스 경로를 수천 RPS까지 개선했지만, 실제 EventSource를 한 번에 연결하자 4,000명 최초 snapshot p95가 **25.831초**까지 증가했다.
 > - Caffeine `AsyncLoadingCache`로 동일 DB 조회를 single-flight로 합치고, 50개 초기 상태를 하나의 집계 이벤트로 보내 **25.831초 → 4.727초(-81.7%)**로 줄였다.
 > - 초기 SSE frame은 **200,000개 → 4,000개(50분의 1)**로 감소했고, 500–4,000 연결에서 HTTP 연결 오류와 Hikari pending은 0이었다.
+> - Caffeine은 범용 장기 cache가 아니라 **500ms 접속 폭주 동안 동일 DB load를 하나로 합치는 로컬 single-flight**로 사용했다. 전역 공유를 포기하는 대신 네트워크 hop과 분산 조정 복잡도를 초기 연결 hot path에서 제거했다.
+> - 그 결과 DB·Hikari 병목은 제거했지만, single-flight 범위는 인스턴스 내부에 한정되고 500ms freshness·연결당 메모리·접속 admission 비용은 남는다. 이 경계를 트레이드오프로 명시하고 관측될 때만 다음 구조를 검토하기로 했다.
 
 # 1. 문제 상황
 
@@ -67,7 +67,6 @@ flowchart LR
 2. **전송 증폭:** 조회를 한 번으로 줄여도 각 연결에 50개 frame을 따로 만들고 writer queue에 넣어야 했다.
 
 따라서 하나의 기술로 두 문제를 뭉뚱그리지 않고, 먼저 Caffeine으로 **동일 조회를 합친 뒤**, 남은 frame fan-out을 별도 개선하기로 했다.
-
 
 # 4. 왜 Redis cache가 아니라 Caffeine인가
 
@@ -165,7 +164,7 @@ flowchart LR
 개선 후: 4,000 connections × 1 frame  =   4,000 frames
 ```
 
-# 8. 2차 재시험 — 25.831초에서 4.727초로
+# 8. 2차 재시험
 
 | 동시 연결 | 개선 전 p95 | Caffeine 후 p95 | 집계 이벤트 후 최종 p95 | 총 감소율 | 초기 frame |
 | --- | --- | --- | --- | --- | --- |
@@ -188,3 +187,12 @@ flowchart LR
 - 4,000명은 유지했지만 heap 592MiB로 JVM 상한에 근접
 - 4,500명은 OOM과 재연결 폭주로 실패
 
+# 9. 트레이드오프
+
+Caffeine을 선택하면서 얻은 것은 **같은 인스턴스에 몰린 동일 snapshot 조회를 가장 작은 비용으로 합치는 것**이었다. 대신 범위를 의도적으로 로컬에 한정했기 때문에 다음 비용을 받아들였다.
+
+- **전역 single-flight를 선택하지 않았다.** 같은 key의 동시 요청은 한 인스턴스 안에서는 loader 1회로 합쳐지지만, 서버가 여러 대라면 서버마다 최대 1회의 동일 DB load가 발생할 수 있다. 현재는 요청 수천 건이 DB로 향하는 것보다 **서버 대수 정도의 중복 조회를 허용하는 편이 단순성 측면에서 낫다**고 판단했다.
+- **최신성을 최대 500ms 범위로 제한했다.** write 후 500ms TTL과 상태 변경 시 명시적 invalidation으로 오래된 값을 길게 보관하지 않도록 했지만, 시간 자체에 따라 값이 달라지는 하향 경매의 현재가는 cache hit 시 최대 500ms 이전 값을 사용할 수 있다. 이는 장기 상태 cache가 아니라 짧은 접속 burst를 흡수하기 위해 받아들인 트레이드오프이다.
+- **무효화는 최대 256개 key를 선형 탐색한다.** `auctionId → SnapshotKey` 역색인을 유지하면 더 빠르게 찾을 수 있지만, 현재 cache는 `maximumSize=256`, TTL 500ms로 강하게 제한돼 있다. 작은 탐색 비용을 감수하고 별도 동시 자료구조의 삽입·만료·eviction 일관성 관리 비용을 없앴다.
+- **loader 동시성도 의도적으로 제한했다.** 전용 executor를 4 threads로 제한해 서로 다른 cache miss가 Hikari 10개를 독점하지 못하게 했다. 그 대신 서로 다른 key의 miss가 한꺼번에 많이 발생하면 loader queue에서 대기할 수 있다. 이는 DB pool 고갈보다 **backpressure를 선택한 결과**다.
+- **하나의 loader 실패가 같은 key의 대기 요청에 함께 전파된다.** 동일 `CompletableFuture`를 공유하는 것이 single-flight의 핵심인 만큼, load가 실패하면 그 순간 합쳐진 요청들도 같은 실패를 받는다. 반대로 실패한 load를 요청마다 독립적으로 재시도해 DB를 다시 폭주시킬 가능성은 줄였다.
