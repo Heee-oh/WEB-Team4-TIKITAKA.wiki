@@ -23,12 +23,13 @@
 ## 🔥 트러블슈팅
 
 - 📋 경매 목록 조회
-
+  
   - [[허찬욱] 20만 건 부하테스트 직후 JVM 종료 (OOM)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-20만-건-부하테스트-직후-JVM-종료-(OOM))
   - [[허찬욱] 가격 오름차순 Top-K 조회 최적화](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-가격-오름차순-Top%E2%80%90K-조회-최적화)
   - [[허찬욱] 최신·마감임박순 정렬 병목 개선 — 필터 미기여 인덱스 교체](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-최신·마감임박순-정렬-병목-개선-—-필터-미기여-인덱스-교체)
   - [[허찬욱] 추천순 집계 병목 개선 — bid_count 반정규화](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-추천순-집계-병목-개선-—-bid_count-반정규화)
   - [[허찬욱] 목록 조회 트랜잭션 제거 검토 — 측정 후 미채택](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-목록-조회-트랜잭션-제거-검토-—-측정-후-미채택)
   - [[허찬욱] 목록 COUNT 병목 개선 — 캐시 반려](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-목록-COUNT-병목-개선-—-캐시-반려)
+  - [[허찬욱] 하향 가격 정렬 1,000 RPS 병목 개선 — 30초 세대 스냅샷]()
 
 **5. [회고](회고)**
