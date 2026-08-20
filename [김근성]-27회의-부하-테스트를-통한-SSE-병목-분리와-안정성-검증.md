@@ -150,7 +150,7 @@ SSE 구독 직후에는 최초 snapshot 조회가 발생하므로, 연결 유지
 | 13 | 1,000 연결 × 20 event/s · 플랫폼 · Hikari 10 | Hikari 대기 증가 · write 약 **7.5K/s** · RSS 한계 접근 | writer보다 DB pool이 먼저 병목 |
 | 14~16 | Hikari 50 · Slow 30% · 플랫폼/가상 A/B | write 약 **9~9.5K/s** · socket write p95 0~1ms · pending 거의 0 | DB 병목은 뒤로 갔지만 Slow Client 자체가 실제로 느리지 않아 A/B 해석 제한 |
 | 17 | nginx throttling 수정 · 실제 Slow Consumer · 플랫폼 | pending·queue_full 발생 · Slow 연결 종료 직후 RSS 약 **1.05GiB → 600MiB** | 처음으로 backpressure 경로가 실제 발동 |
-| 18 | 17과 동일 · writer만 가상 | queue wait p95·socket write p95가 플랫폼 대비 약 **5배 개선된 구간** 관측 | 실제 blocking이 있을 때 가상 스레드 효과 확인 |
+| 18 | 17과 동일 · writer만 가상 | queue wait p95·socket write p95가 플랫폼 대비 약 **23% 개선된 구간** 관측 | 실제 blocking이 있을 때 가상 스레드 효과 확인 |
 
 12회차에서 차이가 없었던 이유는 가상 스레드와 플랫폼 스레드가 같아서가 아니라 **둘의 차이를 드러낼 정도로 blocking이 없었기 때문**이라고 판단했다. 
 
