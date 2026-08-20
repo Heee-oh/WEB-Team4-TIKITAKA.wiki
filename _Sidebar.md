@@ -36,6 +36,7 @@
     - [[허찬욱] 추천순 JOIN·GROUP BY 병목 개선 — bid_count 반정규화 (403ms → 0.4ms)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-추천순-JOIN·GROUP-BY-병목-개선-—-bid_count-반정규화-(403ms-→-0.4ms))
     - [[허찬욱] 하향 가격 정렬 1,000 RPS 병목 개선 — 30초 세대 스냅샷 (16.5s → 2.74ms)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-하향-가격-정렬-1,000-RPS-병목-개선-—-30초-세대-스냅샷-(16.5s-→-2.74ms))
     - [[허찬욱] 20만 건 부하테스트 직후 JVM OOM — 대량 조회 메모리 병목 분석](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-20만-건-부하테스트-직후-JVM-OOM-—-대량-조회-메모리-병목-분석)
+    - [[노승억]  장애 처리 구현에 대해 ‐ 세션 스토리지 Redis 이관](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%EB%85%B8%EC%8A%B9%EC%96%B5%5D-%EC%9E%A5%EC%95%A0-%EC%B2%98%EB%A6%AC-%EA%B5%AC%ED%98%84%EC%97%90-%EB%8C%80%ED%95%B4-%E2%80%90-%EC%84%B8%EC%85%98-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-Redis-%EC%9D%B4%EA%B4%80)
   - 📡 실시간 SSE
     - [[김근성] SSE의 DB 커넥션 수명 결합 문제 해결](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B김근성%5D-SSE의-DB-커넥션-수명-결합-문제-해결)
     - [[김근성] Caffeine Single‐flight로 SSE 연결 폭주 개선 (25.83s → 4.73s)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B김근성%5D-Caffeine-Single‐flight로-SSE-연결-폭주-개선-(25.83s-→-4.73s))
@@ -46,7 +47,6 @@
     - [[노승억]  동시성 2. Redis 원자적 필터, 무엇이 풀리고 무엇이 안 풀렸나](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B노승억%5D--동시성-2.-Redis-원자적-필터,-무엇이-풀리고-무엇이-안-풀렸나)
     - [[노승억] 동시성 3. 입찰의 성공 실패 판정을 Redis로 이관하게 된다면 응답속도는 얼마나 개선이 될까?](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B노승억%5D-동시성-3.-입찰의-성공-실패-판정을-Redis로-이관하게-된다면-응답속도는-얼마나-개선이-될까%3F)
     - [[노승억]  잠금 순서 정렬로 통제할 수 있는 락과 그렇지 않은 락](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B노승억%5D--잠금-순서-정렬로-통제할-수-있는-락과-그렇지-않은-락)
-    - [[노승억]  장애 처리 구현에 대해 ‐ 세션 스토리지 Redis 이관](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%EB%85%B8%EC%8A%B9%EC%96%B5%5D-%EC%9E%A5%EC%95%A0-%EC%B2%98%EB%A6%AC-%EA%B5%AC%ED%98%84%EC%97%90-%EB%8C%80%ED%95%B4-%E2%80%90-%EC%84%B8%EC%85%98-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-Redis-%EC%9D%B4%EA%B4%80)
     - [[전원] 즉시구매 동시성 선택과 AI 코드 개선](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B전원%5D-즉시구매-동시성-선택과-AI-코드-개선)
   - 🏁 경매 마감·정산
     - [[김근성] 실행계획·인덱스·데이터 분포로 경매 마감 SQL 병목 추적 (5,001만 행 → 1만 행)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B김근성%5D-실행계획·인덱스·데이터-분포로-경매-마감-SQL-병목-추적-(5,001만-행-→-1만-행))
