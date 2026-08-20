@@ -19,7 +19,7 @@
 
 따라서 동일 경매에 N명이 동시에 접속하면, 연결은 N개가 되지만 DB에서는 **사실상 동일한 read model을 N번 다시 생성**하고 있었다.
 
-```
+```mermaid
 flowchart LR
     A["SSE 신규 연결"] --> B["Emitter 생성"]
     B --> C["초기 AuctionLiveState 조회"]
