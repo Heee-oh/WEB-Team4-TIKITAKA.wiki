@@ -87,7 +87,7 @@ feat: 경매 제목 n-gram 검색 실험 및 결과 기록 (#999998)
 Flyway V18 migration으로 제목에 n-gram FULLTEXT 인덱스를 추가했다.
 
 ```sql
-SET SESSION innodb_ft_enable_stopword = OFF;
+SET SESSION innodb_ft_enable_stopword = OFF; --불용어제외 중지
 
 CREATE FULLTEXT INDEX idx_auction_title_ngram
     ON auction (title)
