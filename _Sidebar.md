@@ -28,6 +28,7 @@
   - [[허찬욱] 목록 조회 트랜잭션 제거 검토 — 측정 후 미채택 (Hikari Acquire 686.9ms → 95.5ms)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-목록-조회-트랜잭션-제거-검토-—-측정-후-미채택-(Hikari-Acquire-686.9ms-→-95.5ms))
   - [[허찬욱] 목록 COUNT 병목 개선 — 캐시 반려](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-목록-COUNT-병목-개선-—-캐시-반려)
   - [[허찬욱] presingedURL put 과정 학습](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-presingedURL-put-과정-학습)
+  - [[노승억]  장애 처리 구현에 대해 ‐ 세션 스토리지 Redis 이관](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%EB%85%B8%EC%8A%B9%EC%96%B5%5D-%EC%9E%A5%EC%95%A0-%EC%B2%98%EB%A6%AC-%EA%B5%AC%ED%98%84%EC%97%90-%EB%8C%80%ED%95%B4-%E2%80%90-%EC%84%B8%EC%85%98-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-Redis-%EC%9D%B4%EA%B4%80)
 - [트러블 슈팅](트러블-슈팅)
   - 📋 경매 목록 조회
     - [[김근성] Top‐K 알고리즘 도입을 통한 가격순 정렬 개선 (45s → 20s)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B김근성%5D-Top‐K-알고리즘-도입을-통한-가격순-정렬-개선-(45s-→-20s))
@@ -36,7 +37,6 @@
     - [[허찬욱] 추천순 JOIN·GROUP BY 병목 개선 — bid_count 반정규화 (403ms → 0.4ms)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-추천순-JOIN·GROUP-BY-병목-개선-—-bid_count-반정규화-(403ms-→-0.4ms))
     - [[허찬욱] 하향 가격 정렬 1,000 RPS 병목 개선 — 30초 세대 스냅샷 (16.5s → 2.74ms)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-하향-가격-정렬-1,000-RPS-병목-개선-—-30초-세대-스냅샷-(16.5s-→-2.74ms))
     - [[허찬욱] 20만 건 부하테스트 직후 JVM OOM — 대량 조회 메모리 병목 분석](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B허찬욱%5D-20만-건-부하테스트-직후-JVM-OOM-—-대량-조회-메모리-병목-분석)
-    - [[노승억]  장애 처리 구현에 대해 ‐ 세션 스토리지 Redis 이관](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%EB%85%B8%EC%8A%B9%EC%96%B5%5D-%EC%9E%A5%EC%95%A0-%EC%B2%98%EB%A6%AC-%EA%B5%AC%ED%98%84%EC%97%90-%EB%8C%80%ED%95%B4-%E2%80%90-%EC%84%B8%EC%85%98-%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%A7%80-Redis-%EC%9D%B4%EA%B4%80)
   - 📡 실시간 SSE
     - [[김근성] SSE의 DB 커넥션 수명 결합 문제 해결](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B김근성%5D-SSE의-DB-커넥션-수명-결합-문제-해결)
     - [[김근성] Caffeine Single‐flight로 SSE 연결 폭주 개선 (25.83s → 4.73s)](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B김근성%5D-Caffeine-Single‐flight로-SSE-연결-폭주-개선-(25.83s-→-4.73s))
