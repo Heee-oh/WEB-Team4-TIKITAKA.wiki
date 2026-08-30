@@ -92,7 +92,7 @@ HTTP TaskThread
 <img  alt="덤프4" src="https://github.com/user-attachments/assets/59c6177e-2b58-4520-8822-c7d3ff133003" />
 
 > — 단일 스레드 하위 객체 사슬 상세
-
+> elementData : ArrayList가 내부적으로 데이터를 저장하기 위해 사용하는 Object[] 배열이다. 현재 원소 수보다 여유 있는 capacity를 확보해 두며, 공간이 부족해지면 더 큰 배열로 확장된다.
 `http-nio-8080-exec-1` 스레드 하나에서 확인된 수치다.
 
 | 항목 | 값 |
