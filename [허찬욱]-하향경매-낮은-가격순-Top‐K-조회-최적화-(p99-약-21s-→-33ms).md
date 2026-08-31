@@ -282,8 +282,12 @@ ORDER BY
 작성 당시 저장한 일반 `EXPLAIN` 원문은 다음과 같다.
 
 ```text
-1,SIMPLE,d,,index,,idx_down_auction_minimum_price_id,16,,1000,100,Using index
-1,SIMPLE,a,,eq_ref,"PRIMARY,idx_auction_ended_at_id",PRIMARY,8,bidwin.d.auction_id,1,6.67,Using where
++----+-------------+-------+------------+--------+---------------------------------+-----------------------------------+---------+----------------------+-------+----------+-------------+
+| id | select_type | table | partitions | type   | possible_keys                   | key                               | key_len | ref                  | rows  | filtered | Extra       |
++----+-------------+-------+------------+--------+---------------------------------+-----------------------------------+---------+----------------------+-------+----------+-------------+
+|  1 | SIMPLE      | d     | NULL       | index  | NULL                            | idx_down_auction_minimum_price_id | 16      | NULL                 |  1000 |   100.00 | Using index |
+|  1 | SIMPLE      | a     | NULL       | eq_ref | PRIMARY,idx_auction_ended_at_id | PRIMARY                           | 8       | bidwin.d.auction_id  |     1 |     6.67 | Using where |
++----+-------------+-------+------------+--------+---------------------------------+-----------------------------------+---------+----------------------+-------+----------+-------------+
 ```
 
 실제 `EXPLAIN ANALYZE` 원문은 다음과 같다.
