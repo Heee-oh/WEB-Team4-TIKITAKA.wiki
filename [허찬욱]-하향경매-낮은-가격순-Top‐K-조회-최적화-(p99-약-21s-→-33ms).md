@@ -411,7 +411,6 @@ PR 설명에 기록된 최신 재측정은 별도의 실행이므로 앞 표와 
 
 ## 출처
 
-- [원본 Notion — 가격 오름차순 Top-K 조회 최적화](https://app.notion.com/p/Top-K-p99-18-22s-338-83ms-3b8641ef608480e791cde163fd1b9f8c?source=copy_link)
 - [Issue #176 — 가격순 Top-K 조회](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/issues/176)
 - [PR #178 — 경매 목록 가격순 조회를 Top-K 방식으로 최적화](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/pull/178)
 - [Issue #179 — 하향 최저가 Top-K 쿼리 성능 개선](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/issues/179)
