@@ -80,7 +80,7 @@ SET current_price = :price,
 WHERE ...
 ```
 
-쓰기 지점을 늘리지 않았기 때문에 **갱신 누락이 생길 수 있는 경로도 늘지 않는다.** 조건부 UPDATE의 `WHERE`를 통과한 입찰만 `bid_count`가 오르므로, 실패하거나 경합에서 탈락한 입찰은 반영되지 않는다. (전체 쿼리는 [문서 7](#7-동시-입찰-현재가-정합성-개선--조건부-update) 참고)
+쓰기 지점을 늘리지 않았기 때문에 **갱신 누락이 생길 수 있는 경로도 늘지 않는다.** 조건부 UPDATE의 `WHERE`를 통과한 입찰만 `bid_count`가 오르므로, 실패하거나 경합에서 탈락한 입찰은 반영되지 않는다.
 
 **추천순 전용 인덱스**
 
@@ -105,7 +105,7 @@ ref      = const,const
 Extra    = Using where; Using index
 ```
 
-`key_len = 15`가 이렇게 작은 것은 선두 컬럼 `auction_type`을 미리 `VARCHAR(4) ascii`로 좁혀뒀기 때문이다. 같은 인덱스가 `VARCHAR(31)` utf8mb4 시절에는 **135바이트**였다 ([문서 3](#3-최신마감임박순-정렬-병목-개선--필터-미기여-인덱스-교체) 참고).
+`key_len = 15`가 이렇게 작은 것은 선두 컬럼 `auction_type`을 미리 `VARCHAR(4) ascii`로 좁혀뒀기 때문이다. 같은 인덱스가 `VARCHAR(31)` utf8mb4 시절에는 **135바이트**였다
 
 컬럼 **순서**도 중간에 한 번 바꿨다. 처음에는 `(auction_type, bid_count DESC, completed_at, id DESC, ...)`로 만들었는데 실행계획의 `key_len`이 **6**으로 나왔다 — `auction_type` 하나만 탐색 범위로 쓰고 `completed_at`은 뒤에 있어 탐색에 기여하지 못한다는 뜻이었다. 동등 조건 둘을 앞으로 모으자 `key_len`이 15가 되고 `ref = const,const`가 됐다.
 
