@@ -109,6 +109,7 @@ MySQL Command Ops (Grafana, 2026-08-13 11:44:00) — total 925 / client 924 / **
 ## ② readOnly 제거
 
 <img width="250" height="250" alt="img_noreadonly" src="https://github.com/user-attachments/assets/72a98341-fb0f-44e1-a4d0-71d4397e74c9" />
+
 MySQL Command Ops (Grafana, 2026-08-13 11:47:00) — total 755 / client 754 / **select 502** / **set_option 167** / **commit 83.6** ops/s
 
 ### Step 비교 및 자동 분석
