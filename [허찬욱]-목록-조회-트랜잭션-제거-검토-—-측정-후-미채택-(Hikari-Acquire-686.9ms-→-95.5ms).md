@@ -88,6 +88,11 @@
 ---
 
 # 부록 — 원본 측정 기록
+| 테스트 조건 | GC Pause Total | GC Pause Maximum | GC Overhead |
+|---|---:|---:|---:|
+| `readOnly` 트랜잭션 | 505ms | 97ms | 1.7% |
+| 일반 트랜잭션 | 494ms | 89ms | 1.6% |
+| 트랜잭션 제거 | 958ms | 92ms | 3.2% |
 
 ## ① readOnly = true (기준)
 <img width="250" height="250" alt="img_readonly" src="https://github.com/user-attachments/assets/4e7191db-1a20-400b-ae64-ce2e611eaa29" />
