@@ -26,7 +26,7 @@ Redis의 로그인 세션·입찰가 캐시와 S3의 실제 이미지 객체는 
 
 ## 2. ERD
 
-<img width="2809" height="700" alt="BIDWIN_ERD" src="https://github.com/user-attachments/assets/8d7a5ade-acf5-4a19-bf37-85e4f8347cc4" />
+<img width="2809" height="700" alt="BIDWIN_ERD" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/8d7a5ade-acf5-4a19-bf37-85e4f8347cc4.png" />
 
 ---
 
@@ -386,7 +386,7 @@ HELD ─┬─> REFUNDED
 | 인증 토큰의 `member_id` | 회원별 토큰 조회 |
 | pending 이미지의 `created_at` | 만료된 업로드 예약 조회 |
 
-인덱스의 조회 방식과 성능 측정은 [하향 경매 조회 최적화](하향-경매-조회-최적화)에서 별도로 다룹니다.
+인덱스의 조회 방식과 성능 측정은 [하향 경매 조회 최적화](https://github.com/Heee-oh/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%ED%95%98%ED%96%A5%EA%B2%BD%EB%A7%A4-%EB%82%AE%EC%9D%80-%EA%B0%80%EA%B2%A9%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94-(p99-%EC%95%BD-21s-%E2%86%92-33ms))에서 별도로 다룹니다.
 
 ---
 

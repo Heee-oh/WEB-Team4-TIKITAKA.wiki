@@ -5,11 +5,11 @@
 처음에는 일시적인 서버 불안정이나 네트워크 문제처럼 보였다. 그러나 어떠한 화면은 반복해서 새로고침해도 정상인 반면, 다른 화면은 새로고침하거나 탭을 다시 열 때마다 점차 응답하지 않았고 대략 8–10회의 재연결 뒤 멈췄다. 
 
 ### 1.1 화면 단위 대조 실험
-<img alt="image" src="https://github.com/user-attachments/assets/dac75009-7448-49ef-9a0b-a5a6d2b5f23a" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/dac75009-7448-49ef-9a0b-a5a6d2b5f23a.png" />
 
 **일반 화면** — 여러 번 새로고침해도 계속 정상 동작했다.
 
-<img alt="image" src="https://github.com/user-attachments/assets/db30e66a-3a85-4261-b17b-bd15fda1b319" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/db30e66a-3a85-4261-b17b-bd15fda1b319.png" />
 
 **문제 화면** — 8–10회 재연결하면 응답이 멈췄다.
 
@@ -21,7 +21,7 @@
 
 찬욱님께서 DB EC2에 접속해 `top -H -p 1949`로 프로세스와 스레드 상태를 확인했다. 스레드들은 대부분 대기 상태였고 CPU가 지속적으로 포화되거나 특정 스레드가 코어를 독점하는 모습은 없었다. 
 
-<img alt="image" src="https://github.com/user-attachments/assets/301805e0-9d3a-4656-abf1-801ada034889" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/301805e0-9d3a-4656-abf1-801ada034889.png" />
 
 *증거 1 — DB EC2의 스레드·CPU 상태를 직접 확인해 인프라 포화 가능성을 낮췄다.*
 
@@ -35,7 +35,7 @@ SHOW ENGINE INNODB STATUS\G
 
 `LATEST DETECTED DEADLOCK` 항목이 없었고, 데드락 피해 트랜잭션이 반복 롤백되는 흔적도 확인되지 않았다. 장애가 반복 재현되는 동안 데드락 기록이 없었기 때문에 원인 후보에서 제외했다.
 
-<img alt="image" src="https://github.com/user-attachments/assets/cc132875-d489-452d-b5ee-742d73c77668" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/cc132875-d489-452d-b5ee-742d73c77668.png" />
 
 *증거 2 — InnoDB 상태에서 데드락 기록이 없음을 확인했다.*
 
@@ -71,7 +71,7 @@ request timed out after 30002ms
 | Grafana | Prometheus와 Loki datasource를 provisioning하고 메트릭·로그를 동일 시간축에 배치 | 수치 변화와 코드 이벤트 사이에 시간적 인과가 있는가? |
 | Hikari leak detection | 관측용 profile에서 `10,000ms` 임계값 설정 | 10초 이상 반환되지 않는 커넥션을 최초 획득한 스택은 어디인가? |
 
-<img alt="image" src="https://github.com/user-attachments/assets/fc602566-7ccb-4342-8259-2115e45dabd5" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/fc602566-7ccb-4342-8259-2115e45dabd5.png" />
 
 *증거 3 — 장애 분석을 위해 구성한 Grafana 관측 화면. SSE·Hikari·Tomcat·JVM 지표와 로그를 한 시간축에서 비교했다.*
 
@@ -79,11 +79,11 @@ request timed out after 30002ms
 
 SSE 화면을 하나 열 때마다 Hikari active connection이 하나씩 증가했고, 초기 데이터 조회가 끝난 뒤에도 내려오지 않았다. 
 
-<img alt="image" src="https://github.com/user-attachments/assets/a71e7459-1325-41a4-9a86-c9a3a49d3d02" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/a71e7459-1325-41a4-9a86-c9a3a49d3d02.png" />
 
 **SSE 연결 증가와 Hikari 사용량의 동행** — 연결을 추가할수록 active가 계단식으로 증가했다.
 
-<img alt="image" src="https://github.com/user-attachments/assets/ad0587bc-5a9f-4b71-b5e3-579723dc217b" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/ad0587bc-5a9f-4b71-b5e3-579723dc217b.png" />
 
 **풀 상태 확인** — 반환되지 않은 연결이 누적돼 idle이 사라지고 풀 한도에 도달했다.
 
@@ -221,13 +221,13 @@ SSE 연결 증가
 
 ### 6.1 수정 후 반복 새로고침
 
-<img alt="image" src="https://github.com/user-attachments/assets/3bbac330-ce38-4472-9ea1-1422b1dc5acc" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/3bbac330-ce38-4472-9ea1-1422b1dc5acc.png" />
 
 *증거 4 — OSIV를 끈 뒤 동일 SSE 화면을 반복 새로고침해도 이전의 풀 고갈이 발생하지 않았다.*
 
 ### 6.2 수정 후 12개 탭 동시 연결
 
-<img alt="image" src="https://github.com/user-attachments/assets/696294ce-4444-4a09-ac74-117b3ac1e014" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/696294ce-4444-4a09-ac74-117b3ac1e014.png" />
 
 *증거 5 — Hikari max가 10인 환경에서도 12개 SSE 탭을 연결할 수 있었고, 초기 조회에 사용된 커넥션은 풀로 반환됐다.*
 

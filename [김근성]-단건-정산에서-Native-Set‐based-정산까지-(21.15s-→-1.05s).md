@@ -6,7 +6,7 @@
 
 # 1. 문제 상황
 
-이 문서는 [전편: 실행계획·인덱스·데이터 분포로 경매 마감 SQL 병목 추적](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%EA%B9%80%EA%B7%BC%EC%84%B1%5D-%EC%8B%A4%ED%96%89%EA%B3%84%ED%9A%8D%C2%B7%EC%9D%B8%EB%8D%B1%EC%8A%A4%C2%B7%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B6%84%ED%8F%AC%EB%A1%9C-%EA%B2%BD%EB%A7%A4-%EB%A7%88%EA%B0%90-SQL-%EB%B3%91%EB%AA%A9-%EC%B6%94%EC%A0%81-(5,001%EB%A7%8C-%ED%96%89-%E2%86%92-1%EB%A7%8C-%ED%96%89)))의 다음 단계다. 전편에서는 실행계획·인덱스·데이터 분포를 따라 후보 선점과 winner 조회 SQL을 줄였고, 마지막에 **남은 병목이 경매별 트랜잭션과 COMMIT 반복으로 이동했다**고 판단했다. 여기서는 바로 그 지점부터 시작한다.
+이 문서는 [전편: 실행계획·인덱스·데이터 분포로 경매 마감 SQL 병목 추적](https://github.com/Heee-oh/WEB-Team4-TIKITAKA/wiki/%5B%EA%B9%80%EA%B7%BC%EC%84%B1%5D-%EC%8B%A4%ED%96%89%EA%B3%84%ED%9A%8D%C2%B7%EC%9D%B8%EB%8D%B1%EC%8A%A4%C2%B7%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%B6%84%ED%8F%AC%EB%A1%9C-%EA%B2%BD%EB%A7%A4-%EB%A7%88%EA%B0%90-SQL-%EB%B3%91%EB%AA%A9-%EC%B6%94%EC%A0%81-(5,001%EB%A7%8C-%ED%96%89-%E2%86%92-1%EB%A7%8C-%ED%96%89)))의 다음 단계다. 전편에서는 실행계획·인덱스·데이터 분포를 따라 후보 선점과 winner 조회 SQL을 줄였고, 마지막에 **남은 병목이 경매별 트랜잭션과 COMMIT 반복으로 이동했다**고 판단했다. 여기서는 바로 그 지점부터 시작한다.
 
 ## 1.1 단건 처리의 선형 비용
 

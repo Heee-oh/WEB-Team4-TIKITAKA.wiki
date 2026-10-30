@@ -1,7 +1,7 @@
 <p align="center">
   <h1 align="center">🏆 BidWin (비드윈)</h1>
   <p align="center">
-    <img alt="Frame 1" src="https://github.com/user-attachments/assets/59888442-7f60-472e-b539-0f4c9f1d9265" />
+    <img alt="Frame 1" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/59888442-7f60-472e-b539-0f4c9f1d9265.png" />
     <br><br>
     <strong>급하게 처분해야 할 물건을 위한 하향경매 플랫폼</strong>
     <br><br>
@@ -21,7 +21,7 @@
 
 
 ## 시스템 아키텍처
-<img  alt="Section 1" src="https://github.com/user-attachments/assets/dd25dc0e-05b8-4de9-b72e-9a527dc917be" />
+<img  alt="Section 1" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/dd25dc0e-05b8-4de9-b72e-9a527dc917be.png" />
 
 
 

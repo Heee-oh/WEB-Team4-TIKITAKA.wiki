@@ -173,7 +173,7 @@ LIMIT 16 OFFSET 1584;
 
 ## 5. 개선
 
-> 본 문서는 찬욱님과 업무를 분할하여 작업하였습니다. 다음 개선의 문서는 [이곳](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%EA%B0%80%EA%B2%A9-%EC%98%A4%EB%A6%84%EC%B0%A8%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94)을 확인해주세요.
+> 본 문서는 찬욱님과 업무를 분할하여 작업하였습니다. 다음 개선의 문서는 [이곳](https://github.com/Heee-oh/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%ED%95%98%ED%96%A5%EA%B2%BD%EB%A7%A4-%EB%82%AE%EC%9D%80-%EA%B0%80%EA%B2%A9%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94-(p99-%EC%95%BD-21s-%E2%86%92-33ms))을 확인해주세요.
 
 ### 5.1 조회 기준 시각 고정
 
@@ -322,7 +322,7 @@ ORDER BY d.auction_id DESC;
 
 현재 로직은 옵티마이저의 잘못된 인덱스 선택으로 인덱스를 사용하지 못하는 문제가 있다.
 
-이와 관련된 개선은 검색 로직을 최적화하기위해 같이 동시에 작업한 팀원의 문서 [링크](https://github.com/softeerbootcamp-8th/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%ED%95%98%ED%96%A5%EA%B2%BD%EB%A7%A4-%EB%82%AE%EC%9D%80-%EA%B0%80%EA%B2%A9%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94-(p99-%EC%95%BD-21s-%E2%86%92-33ms)) 에서 기록되어 있다.
+이와 관련된 개선은 검색 로직을 최적화하기위해 같이 동시에 작업한 팀원의 문서 [링크](https://github.com/Heee-oh/WEB-Team4-TIKITAKA/wiki/%5B%ED%97%88%EC%B0%AC%EC%9A%B1%5D-%ED%95%98%ED%96%A5%EA%B2%BD%EB%A7%A4-%EB%82%AE%EC%9D%80-%EA%B0%80%EA%B2%A9%EC%88%9C-Top%E2%80%90K-%EC%A1%B0%ED%9A%8C-%EC%B5%9C%EC%A0%81%ED%99%94-(p99-%EC%95%BD-21s-%E2%86%92-33ms)) 에서 기록되어 있다.
 
 > 본 문서는 문제 해결, 구현, 테스트 과정 도중 기록한 내용을 바탕으로 AI를 활용하여 초고를 작성 한 뒤 직접 검수, 첨삭을 한 문서입니다.
 마지막 첨삭일 : 8월 18일

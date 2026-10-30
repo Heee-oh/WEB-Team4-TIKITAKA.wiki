@@ -25,7 +25,7 @@ SSE는 요청 하나를 처리하고 종료하는 일반 HTTP API와 달리 SSE�
 4. 유실·중복·역순을 감지하고, 재연결 후 최신 상태로 수렴하는가?
 
 ## 2. 테스트 환경
-<img alt="image" src="https://github.com/user-attachments/assets/d06f8689-f73d-41e8-8899-696f8787d67e" />
+<img alt="image" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/d06f8689-f73d-41e8-8899-696f8787d67e.png" />
 
 ### 2.1 공통 환경
 

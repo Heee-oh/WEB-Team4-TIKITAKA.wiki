@@ -93,8 +93,8 @@ Heap dump file created [666350016 bytes in 1.078 secs]
 | Suspect 2~6의 정체 | 각각 `http-nio-8080-exec-*` 요청 스레드 (개별 59~77MiB) |
 
 > MAT Overview / Problem Suspects 요약
-<img alt="덤프1" src="https://github.com/user-attachments/assets/91e55d91-35cf-450c-b898-40e77764876a" />
-<img  alt="덤프2" src="https://github.com/user-attachments/assets/a74a53b9-ac9b-4fd6-a505-1d9002d7a39d" />
+<img alt="덤프1" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/91e55d91-35cf-450c-b898-40e77764876a.png" />
+<img  alt="덤프2" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/a74a53b9-ac9b-4fd6-a505-1d9002d7a39d.png" />
 
 
 여기서 한 번 더 구분이 필요했다. **스레드 자체가 수십 MiB를 쓰는 게 아니다.** 실행 중인 스택 프레임의 로컬 변수가 MySQL 조회 결과를 참조하고 있어 GC가 회수하지 못한 상태였다.
@@ -109,8 +109,8 @@ HTTP TaskThread
          └─ TextBufferRow
             └─ byte[]
 ```
-<img  alt="덤프3" src="https://github.com/user-attachments/assets/7429fc16-8c94-466a-8af1-7cee70c3263c" />
-<img  alt="덤프4" src="https://github.com/user-attachments/assets/59c6177e-2b58-4520-8822-c7d3ff133003" />
+<img  alt="덤프3" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/7429fc16-8c94-466a-8af1-7cee70c3263c.png" />
+<img  alt="덤프4" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/59c6177e-2b58-4520-8822-c7d3ff133003.png" />
 
 > — 단일 스레드 하위 객체 사슬 상세
 
@@ -139,7 +139,7 @@ MySQL TextResultsetReader.read(TextResultsetReader.java:77)
 ```
 
 > — Thread Stack and Involved Local Variables
-<img width="597" height="38" alt="덤프5" src="https://github.com/user-attachments/assets/7cdc96f0-16b6-4cbc-b42e-88369b75c15d" />
+<img width="597" height="38" alt="덤프5" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/7cdc96f0-16b6-4cbc-b42e-88369b75c15d.png" />
 
 
 

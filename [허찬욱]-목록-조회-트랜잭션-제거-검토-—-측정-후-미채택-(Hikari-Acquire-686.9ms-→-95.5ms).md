@@ -95,7 +95,7 @@
 | 트랜잭션 제거 | 958ms | 92ms | 3.2% |
 
 ## ① readOnly = true (기준)
-<img width="250" height="250" alt="img_readonly" src="https://github.com/user-attachments/assets/4e7191db-1a20-400b-ae64-ce2e611eaa29" />
+<img width="250" height="250" alt="img_readonly" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/4e7191db-1a20-400b-ae64-ce2e611eaa29.png" />
 
 MySQL Command Ops (Grafana, 2026-08-13 11:44:00) — total 925 / client 924 / **select 504** / **set_option 336** / **commit 83.8** ops/s
 
@@ -113,7 +113,7 @@ MySQL Command Ops (Grafana, 2026-08-13 11:44:00) — total 925 / client 924 / **
 
 ## ② readOnly 제거
 
-<img width="250" height="250" alt="img_noreadonly" src="https://github.com/user-attachments/assets/72a98341-fb0f-44e1-a4d0-71d4397e74c9" />
+<img width="250" height="250" alt="img_noreadonly" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/72a98341-fb0f-44e1-a4d0-71d4397e74c9.png" />
 
 MySQL Command Ops (Grafana, 2026-08-13 11:47:00) — total 755 / client 754 / **select 502** / **set_option 167** / **commit 83.6** ops/s
 
@@ -131,7 +131,7 @@ MySQL Command Ops (Grafana, 2026-08-13 11:47:00) — total 755 / client 754 / **
 
 ## ③ 트랜잭션 완전 제거
 
-<img width="250" height="250" alt="img_notx" src="https://github.com/user-attachments/assets/300fc468-6d34-49a2-b6b9-ed0993ba6379" />
+<img width="250" height="250" alt="img_notx" src="https://raw.githubusercontent.com/wiki/Heee-oh/WEB-Team4-TIKITAKA/images/300fc468-6d34-49a2-b6b9-ed0993ba6379.png" />
 
 
 MySQL Command Ops (Grafana, 2026-08-13 12:08:45) — total 598 / client 597 / **select 596** / **set_option 0.2** / **commit 0** ops/s
